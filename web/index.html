@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+  <title>DubCue · Video localization</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="DubCue home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        DubCue<span class="brand-dot">.</span>
+      </a>
+      <span class="connection" id="connection" role="status">Checking configuration</span>
+    </div>
+  </header>
+
+  <main class="wrap content">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Video<br class="small-break"> localization<span>.</span></h1>
+      <p>Turn an English clip into timed subtitles<br class="wide-break"> and a Hindi voiceover.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel source" aria-labelledby="source-title">
+        <div class="section-head">
+          <h2 id="source-title">Source clip</h2>
+          <span class="meta">ENGLISH</span>
+        </div>
+
+        <form id="job-form">
+          <div class="dropzone" id="dropzone">
+            <span class="upload-mark" aria-hidden="true">↑</span>
+            <button class="choose" id="choose" type="button">Choose a clip</button>
+            <span class="formats">or drop it here · MP3 or MP4 · up to 20 MB</span>
+            <input id="file" type="file" accept=".mp3,.mp4,audio/mpeg,video/mp4" hidden>
+          </div>
+          <div class="source-file" id="source-file" hidden>
+            <div class="file-line"><strong id="file-name"></strong><button type="button" class="text-button" id="clear-file">Remove</button></div>
+            <video id="source-video" controls preload="metadata" hidden></video>
+            <audio id="source-audio" controls preload="metadata" hidden></audio>
+          </div>
+
+          <div class="fields">
+            <div class="language-field">Output language
+              <span class="language-value">Hindi</span>
+            </div>
+            <label>Demo code <span class="optional">if required</span>
+              <input id="demo-code" type="password" maxlength="256" autocomplete="off" placeholder="Enter code">
+            </label>
+          </div>
+          <button id="generate" class="primary" type="submit" disabled>Generate subtitles &amp; voiceover <span aria-hidden="true">↗</span></button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="section-head">
+          <h2 id="results-title">Results</h2>
+          <span class="meta" id="result-lang">SRT + MP3</span>
+        </div>
+        <div id="empty" class="empty">
+          <div class="wave" id="wave" aria-hidden="true"></div>
+          <p id="status-text" class="status" role="status">Waiting for a clip</p>
+          <p id="status-detail" class="status-detail">Your subtitles and voiceover will appear here.</p>
+          <button class="secondary" id="check" type="button" hidden>Check results <span aria-hidden="true">↻</span></button>
+        </div>
+        <div id="result" class="result-content" hidden>
+          <p class="success" id="ready-text" role="status"></p>
+          <h3>Voiceover</h3>
+          <audio id="voiceover" controls preload="metadata" aria-label="Generated voiceover"></audio>
+          <h3>Timed subtitles</h3>
+          <pre id="subtitles" tabindex="0" aria-label="Translated subtitle text"></pre>
+          <div class="downloads">
+            <a id="download-srt" class="secondary" download>Download SRT <span aria-hidden="true">↓</span></a>
+            <a id="download-mp3" class="secondary" download>Download MP3 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <details class="setup" id="setup" hidden>
+      <summary>Connect your AWS API</summary>
+      <p>Set <code>DUBCUE_API_URL</code> to your API Gateway Invoke URL, then restart DubCue. You can preview a clip while you configure AWS.</p>
+    </details>
+  </main>
+</body>
+</html>
