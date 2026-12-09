@@ -1,0 +1,42 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "SignHindiClipUploads",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::YOUR_BUCKET/input/hi/*.mp3",
+        "arn:aws:s3:::YOUR_BUCKET/input/hi/*.mp4"
+      ]
+    },
+    {
+      "Sid": "FindHindiResults",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::YOUR_BUCKET",
+      "Condition": {"StringLike": {"s3:prefix": "output/subtitle-demo-hi_*"}}
+    },
+    {
+      "Sid": "SignHindiResultDownloads",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-hi_*_hi.srt",
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-hi_*_hi.mp3"
+      ]
+    },
+    {
+      "Sid": "CreateApiLogGroup",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:us-east-1:YOUR_ACCOUNT_ID:log-group:/aws/lambda/dubcue_api"
+    },
+    {
+      "Sid": "WriteApiLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:YOUR_ACCOUNT_ID:log-group:/aws/lambda/dubcue_api:log-stream:*"
+    }
+  ]
+}

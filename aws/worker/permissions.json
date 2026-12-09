@@ -1,0 +1,72 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InspectMediaBucket",
+      "Effect": "Allow",
+      "Action": ["s3:GetBucketLocation", "s3:ListBucket"],
+      "Resource": "arn:aws:s3:::YOUR_BUCKET"
+    },
+    {
+      "Sid": "ReadInputsAndPipelineOutputs",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": [
+        "arn:aws:s3:::YOUR_BUCKET/input/*",
+        "arn:aws:s3:::YOUR_BUCKET/output/raw/*",
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-*_hi.srt",
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-*_hi.mp3"
+      ]
+    },
+    {
+      "Sid": "WritePipelineOutputs",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::YOUR_BUCKET/output/raw/*",
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-*_hi.srt",
+        "arn:aws:s3:::YOUR_BUCKET/output/subtitle-demo-*_hi.mp3"
+      ]
+    },
+    {
+      "Sid": "RunBatchTranscriptionAndSynthesizeSpeech",
+      "Effect": "Allow",
+      "Action": ["transcribe:StartTranscriptionJob", "transcribe:GetTranscriptionJob", "polly:SynthesizeSpeech"],
+      "Resource": "*",
+      "Condition": {"StringEquals": {"aws:RequestedRegion": "us-east-1"}}
+    },
+    {
+      "Sid": "InvokeNovaLiteProfile",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": "arn:aws:bedrock:us-east-1:YOUR_ACCOUNT_ID:inference-profile/us.amazon.nova-lite-v1:0"
+    },
+    {
+      "Sid": "InvokeNovaLiteThroughProfile",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "bedrock:InferenceProfileArn": "arn:aws:bedrock:us-east-1:YOUR_ACCOUNT_ID:inference-profile/us.amazon.nova-lite-v1:0"
+        }
+      }
+    },
+    {
+      "Sid": "CreateWorkerLogGroup",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": "arn:aws:logs:us-east-1:YOUR_ACCOUNT_ID:log-group:/aws/lambda/subtitle_dubbing_worker"
+    },
+    {
+      "Sid": "WriteWorkerLogs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:YOUR_ACCOUNT_ID:log-group:/aws/lambda/subtitle_dubbing_worker:log-stream:*"
+    }
+  ]
+}
